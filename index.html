@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+<style>
+  /* Rimuovo overflow hidden dal body */
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* Immagine di sfondo come tag <img> */
+  #background-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* mostra tutta la foto senza tagli */
+    z-index: -1;         /* dietro a tutto il resto */
+  }
+
+  /* Contenitore per i cuori */
+  #hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Cuori */
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 2rem;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  /* Contenitore centrale per messaggi e bottoni */
+  #message-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  #final-message {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    white-space: pre-line;
+  }
+</style>
+</head>
+<body>
+
+<!-- Foto di sfondo -->
+<img src="alyssa.jpeg" id="background-img">
+
+<!-- Cuori -->
+<div id="hearts-container"></div>
+
+<!-- Messaggio e bottoni -->
+<div id="message-container">
+  <h1>Will you be my Valentine?</h1>
+  <button id="yes-btn">Yes</button>
+  <button id="no-btn">No</button>
+  <div id="final-message"></div>
+</div>
+
+<script>
+  // Funzione cuori casuali
+  const heartsContainer = document.getElementById('hearts-container');
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random()*2 + 1) + 'rem';
+    heart.innerText = '❤️';
+    heartsContainer.appendChild(heart);
+    // Durata caduta casuale
+    const duration = Math.random()*5 + 5;
+    heart.style.animationDuration = duration + 's';
+    setTimeout(() => {
+      heart.remove();
+    }, duration*1000);
+  }
+  setInterval(createHeart, 300);
+
+  // Messaggio lettera per lettera
+  const yesBtn = document.getElementById('yes-btn');
+  const finalMessage = document.getElementById('final-message');
+  const messageText = `Hi my love, Alyssa I love you endlessly. 
+Thank you for all that you do for me. 
+This is only the beginning of what I have planned for you😝... be prepared for the proposal heheh💍. 
+Get ready for an unforgettable Valentine's Day. 
+I love you`;
+
+  yesBtn.addEventListener('click', () => {
+    finalMessage.textContent = '';
+    let i = 0;
+    const interval = setInterval(() => {
+      finalMessage.textContent += messageText[i];
+      i++;
+      if(i >= messageText.length) clearInterval(interval);
+    }, 50);
+  });
+
+  // Bottone No che scappa
+  const noBtn = document.getElementById('no-btn');
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random()*80;
+    const y = Math.random()*80;
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'vw';
+    noBtn.style.top = y + 'vh';
+  });
+</script>
+
+</body>
+</html>
